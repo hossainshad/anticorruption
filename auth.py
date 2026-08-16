@@ -55,23 +55,22 @@ def register_user(username, email, contact, password, role='user'):
     conn = get_db()
     cursor = conn.cursor()
 
-    # --- Step 1: Generate user keypairs ---
     keys = generate_user_keys()
     rsa_pub  = deserialize_key(keys['rsa_public_key'])
     rsa_priv = deserialize_key(keys['rsa_private_key'])
     ecc_pub_str  = keys['ecc_public_key']
     ecc_priv_str = keys['ecc_private_key']
 
-    # --- Step 2: Encrypt personal info with ECC ---
+    #Enc pers info ECC
     username_enc = encrypt_with_ecc(username, ecc_pub_str)
     email_enc    = encrypt_with_ecc(email,    ecc_pub_str)
     contact_enc  = encrypt_with_ecc(contact,  ecc_pub_str)
 
-    # --- Step 3: Hash password ---
+    #Hashingg
     salt          = generate_salt()
     password_hash = hash_password(password, salt)
 
-    # --- Step 4: Encrypt ECC private key with RSA ---
+    # Encrypt ECC private key with RSA 
     ecc_priv_enc = encrypt_ecc_private_key_with_rsa(ecc_priv_str, rsa_pub)
 
     # --- Step 5: Encrypt RSA private key with master RSA public key ---

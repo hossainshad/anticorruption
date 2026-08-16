@@ -151,7 +151,7 @@ def get_post(post_id, requesting_user_id, requesting_user_role):
     if not row:
         return None
 
-    # RBAC: regular users can only see their own posts
+    # RBAC
     if requesting_user_role != 'admin' and row['user_id'] != requesting_user_id:
         return {'error': 'Access denied'}
 

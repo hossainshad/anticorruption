@@ -1,10 +1,9 @@
 import os
 
-# Flask secret key for session management
-SECRET_KEY = os.urandom(32).hex()
+SECRET_KEY = os.environ.get('SECRET_KEY') or os.urandom(32).hex()
 
-# Database
-DATABASE = 'anticorruption.db'
+# Database. Override with a persistent path in production (e.g. a mounted disk).
+DATABASE = os.environ.get('DATABASE', 'anticorruption.db')
 
 # Session expiry in seconds (30 minutes)
 SESSION_LIFETIME = 1800

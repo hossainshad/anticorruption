@@ -31,7 +31,7 @@ def generate_prime(bits=512):
     """Generate a random prime number of given bit size"""
     while True:
         n = random.getrandbits(bits)
-        n |= (1 << bits - 1) | 1  # ensure it's odd and has correct bit length
+        n |= (1 << bits - 1) | 1 
         if is_prime(n):
             return n
 
@@ -62,7 +62,6 @@ def generate_rsa_keypair(bits=512):
     n = p * q
     phi = (p - 1) * (q - 1)
 
-    # Common public exponent
     e = 65537
     if gcd(e, phi) != 1:
         e = 3
@@ -119,4 +118,4 @@ if __name__ == '__main__':
     msg = b"hello rsa"
     enc = rsa_encrypt(msg, pub)
     dec = rsa_decrypt(enc, priv)
-    print("RSA Test:", dec)  # should print b'hello rsa'
+    print("RSA Test:", dec) 

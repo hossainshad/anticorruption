@@ -30,8 +30,11 @@ def base(content, current_user=None):
     <!DOCTYPE html>
     <html>
     <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Anti-Corruption Platform</title>
         <link rel="stylesheet" href="/static/style.css">
+        
     </head>
     <body>
         <div class="navbar">
